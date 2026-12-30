@@ -1,4 +1,4 @@
-const OTS_CACHE = "ots-booking-v48-report-file-picker";
+const OTS_CACHE = "ots-booking-v49-show-completion";
 const OTS_ASSETS = [
   "./",
   "./index.html",
