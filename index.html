@@ -333,6 +333,9 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
    BOOKING PAGE
 =============================== */
 .hero{max-width:1300px;margin:0 auto;padding:5rem 2rem 3rem;}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(260px,320px);align-items:center;gap:clamp(1rem,2.4vw,2.5rem);}
+.hero-mark{display:flex;justify-content:center;align-items:center;min-width:0;}
+.hero-mark img{height:190px;width:auto;max-width:100%;display:block;}
 .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(240,119,30,0.35);background:rgba(240,119,30,0.08);padding:0.4rem 0.9rem;border-radius:2px;margin-bottom:1.5rem;animation:fadeUp .5s ease both;}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;line-height:1.05;animation:fadeUp .5s .1s ease both;}
 .grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:italic;}
@@ -341,12 +344,22 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .stat-item{display:flex;flex-direction:column;gap:3px;}
 .stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .stat-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);}
-.completion-tracker{max-width:1236px;margin:0 auto 2rem;padding:1.15rem 1.5rem;display:flex;align-items:center;gap:1.2rem;border:1px solid rgba(240,119,30,.3);border-radius:8px;background:linear-gradient(110deg,rgba(240,119,30,.12),rgba(245,119,161,.07));position:relative;z-index:1;}
-.completion-tracker-number{min-width:2ch;font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1;color:var(--orange);font-variant-numeric:tabular-nums;}
-.completion-tracker-copy{display:flex;flex-direction:column;gap:.2rem;}
-.completion-tracker-copy strong{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);}
-.completion-tracker-copy span{font-size:.78rem;color:var(--muted);}
-@media(max-width:700px){.completion-tracker{margin:0 1rem 1.5rem;padding:1rem;gap:.9rem;}}
+.completion-tracker{width:100%;max-width:320px;min-width:0;justify-self:end;position:relative;z-index:1;overflow:hidden;padding:1.35rem 1.5rem 1.5rem;border:1px solid rgba(245,119,161,.32);border-radius:18px;background:radial-gradient(circle at 88% 15%,rgba(245,119,161,.18),transparent 48%),linear-gradient(135deg,rgba(240,119,30,.12),rgba(158,118,204,.13) 70%),var(--surface);box-shadow:0 18px 42px rgba(6,4,15,.28),inset 0 1px 0 rgba(255,255,255,.08);}
+.completion-tracker::after{content:'';position:absolute;left:1.5rem;bottom:0;width:42%;height:3px;border-radius:3px 3px 0 0;background:var(--grad);}
+.completion-label{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;}
+.completion-spark{color:var(--orange);font-size:1.15rem;line-height:1;}
+.completion-number{width:max-content;max-width:100%;margin:.55rem 0 .75rem;font-family:'Playfair Display',serif;font-size:clamp(3.8rem,6vw,5.4rem);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.completion-number.count-bump{animation:completion-bump .45s ease-out;}
+@keyframes completion-bump{0%{transform:translateY(5px);opacity:.65}100%{transform:translateY(0);opacity:1}}
+.completion-period{display:flex;flex-direction:column;gap:.24rem;}
+.completion-period span{color:var(--orange);font-size:.6rem;font-weight:800;letter-spacing:.16em;}
+.completion-period strong{color:var(--text);font-size:.9rem;font-weight:700;line-height:1.25;}
+.completion-alltime{display:flex;justify-content:space-between;gap:.4rem;margin-top:.8rem;padding-top:.65rem;border-top:1px solid var(--border);color:var(--muted);font-size:.7rem;}
+.completion-alltime strong{color:var(--pink);font-weight:800;}
+.completion-announcement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media(max-width:1050px){.hero-main{grid-template-columns:minmax(0,1fr) minmax(0,320px)}.hero-copy{grid-column:1/-1}.hero-mark{justify-self:center}}
+@media(max-width:700px){.hero-main{grid-template-columns:minmax(80px,1fr) minmax(0,195px)}.hero-copy{grid-column:1/-1}.completion-tracker{max-width:195px;padding:1rem .85rem 1.1rem;border-radius:14px}.completion-tracker::after{left:.85rem}.completion-label{font-size:.54rem;letter-spacing:.08em;gap:.3rem}.completion-spark{font-size:.85rem}.completion-number{font-size:3.7rem;margin:.4rem 0 .55rem}.completion-period span{font-size:.49rem;letter-spacing:.1em}.completion-period strong{font-size:.74rem}.hero-mark img{height:125px}}
+@media(max-width:380px){.hero-main{grid-template-columns:minmax(75px,1fr) minmax(0,180px)}.completion-tracker{max-width:180px}.completion-number{font-size:3.4rem}}
 
 .booking-grid{max-width:1300px;margin:0 auto;padding:0 2rem 5rem;display:grid;grid-template-columns:1fr 400px;gap:2rem;position:relative;z-index:1;}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2rem;backdrop-filter:blur(12px);}
@@ -3392,17 +3405,16 @@ textarea{
   .hero{
     padding:1.1rem .95rem .8rem!important;
   }
-  .hero > div{
+  .hero-main{
     gap:1rem!important;
   }
-  .hero > div > div:last-child{
-    width:100%;
+  .hero-mark{
     display:flex;
     justify-content:center;
   }
-  .hero > div > div:last-child img{
-    height:220px!important;
-    max-width:min(84vw,360px);
+  .hero-mark img{
+    height:125px!important;
+    max-width:100%;
   }
   .perf-strip-wrap{
     margin-top:2rem;
@@ -5636,24 +5648,26 @@ body.admin-access-control-open #adminAccessModal *{
 <!-- ============== PAGE 1: HOME ============== -->
 <div class="page" id="page-home">
   <section class="hero">
-    <div style="display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:3rem;">
-      <div>
+    <div class="hero-main">
+      <div class="hero-copy">
         <div class="hero-tag">&#10022; Street Performance Booking</div>
         <h1>Claim Your <span class="grad-text">Street</span><br>Performance Slot</h1>
       </div>
-      <div style="flex-shrink:0;">
-        <img src="./ots-brand-mark.png" decoding="async" loading="lazy" alt="On The Streets of Chennai" style="height:190px;width:auto;display:block;">
+      <div class="hero-mark">
+        <img src="./ots-brand-mark.png" decoding="async" loading="lazy" alt="On The Streets of Chennai">
+      </div>
+      <div class="completion-tracker" aria-label="Shows completed">
+        <div class="completion-label"><span class="completion-spark" aria-hidden="true">&#10022;</span> Shows Completed</div>
+        <div class="completion-number" id="showsCompletedCount" aria-hidden="true">—</div>
+        <div class="completion-period">
+          <span>THIS YEAR SO FAR</span>
+          <strong id="completionDateRange">1 Jan – Today</strong>
+        </div>
+        <div class="completion-alltime" id="completionAllTimeRow" style="display:none;">All-time shows <strong id="completionAllTimeCount">—</strong></div>
+        <span class="completion-announcement" id="completionAnnouncement" role="status" aria-live="polite">Loading completed shows</span>
       </div>
     </div>
   </section>
-
-  <div class="completion-tracker" aria-live="polite">
-    <div class="completion-tracker-number" id="showsCompletedCount">—</div>
-    <div class="completion-tracker-copy">
-      <strong>Shows Completed</strong>
-      <span>Every performance adds to our community story.</span>
-    </div>
-  </div>
 
   <!-- -- SCROLLING PERFORMANCE IMAGES -- -->
   <div class="perf-strip-wrap">
@@ -7079,7 +7093,7 @@ function completionEndMs(booking, venue) {
   }) : null;
   var start = clocks && clocks.start;
   var end = (clocks && clocks.end) || { h: 23, m: 59 };
-  var overnight = start && (end.h * 60 + end.m <= start.h * 60 + start.m);
+  var overnight = start && (end.h * 60 + end.m < start.h * 60 + start.m);
   // The booking's date and venue clocks are Chennai wall time (UTC+05:30).
   return midnight + (overnight ? 86400000 : 0) +
     (end.h * 60 + end.m - 330) * 60000;
@@ -7104,6 +7118,73 @@ function completedShowRows(bookings, venueRows, nowMs) {
     completed.push(booking);
   });
   return completed;
+}
+
+// Historical PDF rows are kept separately from bookings. A row linked to an
+// existing booking enriches that show, while an unlinked row is one show.
+function completedShowEntries(bookings, venueRows, archiveRows, nowMs) {
+  var completedBookings = completedShowRows(bookings, venueRows, nowMs);
+  var entries = completedBookings.map(function(booking) {
+    var venue = completionVenueForBooking(booking, venueRows);
+    return Object.assign({}, booking, {
+      source: 'Booking', source_row: '', source_time: '', source_name:'', source_venue:'', source_notes:'',
+      time_start: venue && (venue.time_start || venue.timeStart) || '',
+      time_end: venue && (venue.time_end || venue.timeEnd) || ''
+    });
+  });
+  var byBookingId = new Map(entries.map(function(entry) { return [String(entry.id), entry]; }));
+  var allBookings = new Map((bookings || []).map(function(booking) { return [String(booking.id), booking]; }));
+  var seenArchiveIds = new Set();
+  (archiveRows || []).forEach(function(row) {
+    if (String(row.status || '').trim().toLowerCase() !== 'confirmed') return;
+    var id = String(row.id || '').trim();
+    if (!id || seenArchiveIds.has(id)) return;
+    seenArchiveIds.add(id);
+    var endMs = completionEndMs(row, {timeStart:row.time_start,timeEnd:row.time_end});
+    if (endMs === null || endMs > nowMs) return;
+    var matchedId = String(row.matched_booking_id || '').trim();
+    if (matchedId && allBookings.has(matchedId)) {
+      var existing = byBookingId.get(matchedId);
+      if (existing) {
+        existing.source += '; ' + row.source;
+        existing.source_row = String(row.source_row || '');
+        existing.source_time = row.source_time || '';
+        existing.source_name = row.name || '';
+        existing.source_venue = row.venue || '';
+        existing.source_notes = row.notes || '';
+      }
+      return; // The booking, including a cancelled booking, decides eligibility.
+    }
+    entries.push({
+      id:id, date:row.date, venue:row.venue, status:'confirmed',
+      name:row.name || '', booked_by:'', email:'', phone:'',
+      type:'Historical show', notes:row.notes || '',
+      source:row.source || '', source_row:row.source_row || '',
+      source_time:row.source_time || '',
+      source_name:row.name || '', source_venue:row.venue || '',
+      source_notes:row.notes || '',
+      time_start:row.time_start || '', time_end:row.time_end || ''
+    });
+  });
+  return entries;
+}
+
+function completionPeriodInfo(nowMs) {
+  var values = {};
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: 'short', day: 'numeric'
+  }).formatToParts(new Date(nowMs)).forEach(function(part) { values[part.type] = part.value; });
+  var year = values.year;
+  var monthNumber = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Kolkata', month:'2-digit' }).format(new Date(nowMs));
+  var todayIso = year + '-' + monthNumber + '-' + String(values.day).padStart(2, '0');
+  return { year: year, todayIso: todayIso, range: '1 Jan – ' + values.day + ' ' + values.month + ' ' + year };
+}
+
+function completedShowsThisYear(completed, period) {
+  return (completed || []).filter(function(booking) {
+    var date = normalizeVenueDate(booking.date);
+    return date >= period.year + '-01-01' && date <= period.todayIso;
+  });
 }
 
 </script>
@@ -8180,29 +8261,91 @@ const LIVE_STATUS_MS = MEMBER_STATUS_POLL_MS;
 const LIVE_GIG_MS = GIG_SCHEDULE_REFRESH_MS;
 
 // The normal booking lists are capped and may contain only upcoming/member rows.
-// Read all confirmed bookings for the lifetime counter and completed-show export.
+// Read all confirmed bookings for the year-to-date counter and completed-show export.
 const COMPLETION_REFRESH_MS = 60000;
 let _completionSnapshot = null;
 let _completionCounterPromise = null;
 let _completionTrackerTimer = null;
+let _completionAnimationFrame = null;
+let _completionDisplayTarget = null;
 
 async function fetchCompletionSnapshot(includeExportFields) {
   var columns = includeExportFields
     ? 'id,venue_id,venue,date,status,name,booked_by,email,phone,type,notes'
     : 'id,venue_id,venue,date,status';
   var results = await Promise.all([
-    neonSQL("SELECT " + columns + " FROM bookings WHERE LOWER(TRIM(COALESCE(status,'')))='confirmed' ORDER BY date DESC, id"),
-    neonSQL('SELECT id,name,date,time_start,time_end FROM venues ORDER BY date DESC, id')
+    neonSQL('SELECT ' + columns + ' FROM bookings ORDER BY date DESC, id'),
+    neonSQL('SELECT id,name,date,time_start,time_end FROM venues ORDER BY date DESC, id'),
+    neonSQL('SELECT id,source,source_row,date,venue,name,time_start,time_end,source_time,status,matched_booking_id,notes FROM completed_show_archive ORDER BY date DESC,id').catch(function(e) {
+      if (/does not exist|undefined table|relation/i.test(String(e && (e.message || e)))) return [];
+      throw e;
+    })
   ]);
-  return { bookings: results[0] || [], venues: results[1] || [], loadedAt: Date.now() };
+  return { bookings: results[0] || [], venues: results[1] || [], archive: results[2] || [], loadedAt: Date.now() };
+}
+
+function setCompletionDisplay(count, allTimeCount, period, unavailable) {
+  var el = document.getElementById('showsCompletedCount');
+  if (!el) return;
+  var range = document.getElementById('completionDateRange');
+  var allTimeRow = document.getElementById('completionAllTimeRow');
+  var allTimeEl = document.getElementById('completionAllTimeCount');
+  var announcement = document.getElementById('completionAnnouncement');
+  if (range) range.textContent = period.range;
+  if (allTimeRow) allTimeRow.style.display = count != null && allTimeCount !== count ? 'flex' : 'none';
+  if (allTimeEl && allTimeCount != null) allTimeEl.textContent = allTimeCount.toLocaleString('en-IN');
+  if (count == null) {
+    if (_completionAnimationFrame && window.cancelAnimationFrame) window.cancelAnimationFrame(_completionAnimationFrame);
+    _completionAnimationFrame = null;
+    _completionDisplayTarget = null;
+    el.textContent = '—';
+    el.dataset.value = '';
+    if (announcement) announcement.textContent = unavailable ? 'Completed shows unavailable. Retrying shortly.' : 'Loading completed shows';
+    return;
+  }
+  if (_completionDisplayTarget === count) {
+    if (!_completionAnimationFrame && announcement) announcement.textContent = count.toLocaleString('en-IN') + ' shows completed this year, ' + period.range;
+    return;
+  }
+  if (_completionAnimationFrame && window.cancelAnimationFrame) window.cancelAnimationFrame(_completionAnimationFrame);
+  _completionAnimationFrame = null;
+  _completionDisplayTarget = count;
+  var previous = Number(el.dataset.value);
+  var from = Number.isFinite(previous) && el.dataset.value !== '' ? previous : 0;
+  var finish = function() {
+    el.textContent = count.toLocaleString('en-IN');
+    el.dataset.value = String(count);
+    el.classList.remove('count-bump');
+    el.classList.add('count-bump');
+    if (announcement) announcement.textContent = count.toLocaleString('en-IN') + ' shows completed this year, ' + period.range;
+  };
+  if (from === count || !window.requestAnimationFrame || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    finish();
+    return;
+  }
+  var started = null;
+  var step = function(timestamp) {
+    if (started === null) started = timestamp;
+    var progress = Math.min(1, (timestamp - started) / 1000);
+    var eased = 1 - Math.pow(1 - progress, 3);
+    var value = Math.round(from + (count - from) * eased);
+    el.textContent = value.toLocaleString('en-IN');
+    el.dataset.value = String(value);
+    if (progress < 1) _completionAnimationFrame = window.requestAnimationFrame(step);
+    else { _completionAnimationFrame = null; finish(); }
+  };
+  _completionAnimationFrame = window.requestAnimationFrame(step);
 }
 
 function renderCompletedShowCounter() {
-  var el = document.getElementById('showsCompletedCount');
-  if (!el || !_completionSnapshot) return;
-  el.textContent = completedShowRows(_completionSnapshot.bookings, _completionSnapshot.venues, Date.now()).length.toLocaleString('en-IN');
-  el.removeAttribute('title');
+  if (!_completionSnapshot) return;
+  var now = Date.now();
+  var period = completionPeriodInfo(now);
+  var completed = completedShowEntries(_completionSnapshot.bookings, _completionSnapshot.venues, _completionSnapshot.archive, now);
+  setCompletionDisplay(completedShowsThisYear(completed, period).length, completed.length, period, false);
 }
+
+setCompletionDisplay(null, null, completionPeriodInfo(Date.now()), false);
 
 async function refreshCompletedShowCounter(force) {
   if (!otsIsMemberApp() || !memberLoggedIn) return;
@@ -8216,8 +8359,7 @@ async function refreshCompletedShowCounter(force) {
     renderCompletedShowCounter();
   }).catch(function(e) {
     console.warn('[OTS] completed shows load failed:', e && (e.message || e));
-    var el = document.getElementById('showsCompletedCount');
-    if (el) { el.textContent = '—'; el.title = 'Could not load completed shows. Retrying shortly.'; }
+    setCompletionDisplay(null, null, completionPeriodInfo(Date.now()), true);
   }).finally(function() { _completionCounterPromise = null; });
   return _completionCounterPromise;
 }
@@ -10881,6 +11023,8 @@ async function runMigrations(force) {
   try { if (!force && localStorage.getItem('ots_migration_version') === MIGRATION_VERSION) return; } catch(e) {}
   const run = async (sql) => { try { await neonSQL(sql); } catch(e) { console.warn('Migration skipped:', e && (e.message||e)); } };
   await run("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT DEFAULT '')");
+  await run("CREATE TABLE IF NOT EXISTS completed_show_archive (id TEXT PRIMARY KEY, source TEXT NOT NULL, source_row INTEGER NOT NULL, date TEXT NOT NULL, venue TEXT NOT NULL, name TEXT DEFAULT '', time_start TEXT DEFAULT '', time_end TEXT DEFAULT '', source_time TEXT DEFAULT '', status TEXT NOT NULL DEFAULT 'confirmed', matched_booking_id TEXT DEFAULT '', notes TEXT DEFAULT '', created_at TIMESTAMPTZ DEFAULT NOW(), UNIQUE(source,source_row))");
+  await run("CREATE INDEX IF NOT EXISTS idx_completed_show_archive_date ON completed_show_archive(date,status)");
   await run("ALTER TABLE venues   ADD COLUMN IF NOT EXISTS image_url     TEXT    DEFAULT ''");
   await run("ALTER TABLE venues   ADD COLUMN IF NOT EXISTS landmark      TEXT    DEFAULT ''");
   await run("ALTER TABLE venues   ADD COLUMN IF NOT EXISTS map_url       TEXT    DEFAULT ''");
@@ -16080,11 +16224,11 @@ async function exportCSV() {
   try {
     // Fetch at click time so report contents never depend on the current admin tab.
     var snapshot = await fetchCompletionSnapshot(true);
-    var completed = completedShowRows(snapshot.bookings, snapshot.venues, Date.now());
+    var completed = completedShowEntries(snapshot.bookings, snapshot.venues, snapshot.archive, Date.now());
     if (!completed.length) { showToast('', 'No Completed Shows', 'There are no completed confirmed shows to export yet.'); return; }
-    var hdr = ['Booking ID','Team / Performer Name','Booked By','Email','Phone','Venue','Date','Type','Amount','Status','Notes'];
+    var hdr = ['Booking ID','Team / Performer Name','Booked By','Email','Phone','Venue','Date','Type','Amount','Status','Notes','Start Time','End Time','Source','Source Row','PDF Time','PDF Performer','PDF Venue','PDF Notes'];
     var rows = completed.map(function(b) {
-      return [b.id,b.name,getBookingPersonName(b),b.email,b.phone,b.venue,b.date,b.type,0,b.status,b.notes];
+      return [b.id,b.name,getBookingPersonName(b),b.email,b.phone,b.venue,b.date,b.type,0,b.status,b.notes,b.time_start,b.time_end,b.source,b.source_row,b.source_time,b.source_name,b.source_venue,b.source_notes];
     });
     var csv = [hdr].concat(rows).map(function(row) {
       return row.map(function(value) { return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }).join(',');
